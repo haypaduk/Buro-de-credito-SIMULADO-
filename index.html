@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Banamex | Simulador de Crédito Personal - Buró de Crédito Simulado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="simulator-wrapper">
+    <div class="banamex-header">
+        <div class="logo">
+            <i class="fas fa-landmark"></i> BANAMEX<span>®</span>
+        </div>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-user"></i> Personas</a>
+            <a href="#"><i class="fas fa-building"></i> PYMES</a>
+            <a href="#"><i class="fas fa-chart-line"></i> Empresas</a>
+            <a href="#"><i class="fas fa-user-plus"></i> Hazte cliente</a>
+            <a href="#"><i class="fas fa-laptop"></i> Banca en Línea</a>
+        </div>
+    </div>
+    <div class="sim-content">
+        <div class="title-section">
+            <h1><i class="fas fa-credit-card"></i> Crédito Personal · Simulador</h1>
+            <p><i class="fas fa-hand-peace"></i> Tu crédito, tu decisión. Personaliza el monto, plazo y porcentaje de cotización.</p>
+        </div>
+        <div class="two-columns">
+            <!-- COLUMNA IZQUIERDA: Controles -->
+            <div class="form-panel">
+                <div class="input-group">
+                    <label><i class="fas fa-dollar-sign"></i> Ingresa el monto que deseas solicitar</label>
+                    <div class="monto-input">
+                        <span><i class="fas fa-dollar-sign"></i></span>
+                        <input type="number" id="montoCredito" value="10000" step="1000" min="5000">
+                        <span style="margin-left: 4px;">MXN</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-calendar-alt"></i> ¿En cuántos meses quieres pagar?</label>
+                    <div class="plazos" id="plazosContainer">
+                        <button data-plazo="24" class="plazo-btn active">24 <i class="fas fa-clock"></i></button>
+                        <button data-plazo="36" class="plazo-btn">36 <i class="fas fa-clock"></i></button>
+                        <button data-plazo="48" class="plazo-btn">48 <i class="fas fa-clock"></i></button>
+                        <button data-plazo="60" class="plazo-btn">60 <i class="fas fa-clock"></i></button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-percent"></i> Tasa de interés anual</label>
+                    <div class="rate-options" id="rateOptions">
+                        <div data-rate="14" class="rate-option">
+                            <input type="radio" name="tasaGroup" value="14"> 14% <i class="fas fa-chart-simple"></i>
+                        </div>
+                        <div data-rate="23" class="rate-option selected">
+                            <input type="radio" name="tasaGroup" value="23" checked> 23% <i class="fas fa-chart-simple"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="percentage-group">
+                    <label><i class="fas fa-percent"></i> Cotizar porcentaje del crédito</label>
+                    <div class="quote-buttons">
+                        <button id="btn100" class="btn-cotizar"><i class="fas fa-check-circle"></i> 100%</button>
+                        <button id="btn80" class="btn-cotizar outline"><i class="fas fa-charging-station"></i> 80%</button>
+                        <button id="btn60" class="btn-cotizar outline"><i class="fas fa-battery-quarter"></i> 60%</button>
+                    </div>
+                    <small><i class="fas fa-sliders-h"></i> Ajusta el monto a financiar según tu necesidad</small>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btnLimpiar" class="btn-sec btn-limpiar"><i class="fas fa-eraser"></i> Limpiar</button>
+                    <button id="btnImprimir" class="btn-sec btn-imprimir"><i class="fas fa-print"></i> Imprimir / PDF</button>
+                </div>
+                <div class="footer-note" style="margin-top: 1rem; background: transparent; padding-left: 0;">
+                    <i class="fas fa-gem"></i> SIN comisión por contratación(8)
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: resumen + tabla amortización -->
+            <div class="results-panel" id="resultsPanel">
+                <div class="summary-card">
+                    <div style="font-weight: 600;"><i class="fas fa-coins"></i> Tu pago mensual aproximado con IVA</div>
+                    <div class="monthly-payment" id="mensualidadMostrada">$554.40</div>
+                    <div class="cat-info"><i class="fas fa-chart-line"></i> CAT promedio 25.6% sin IVA*</div>
+                    <div style="margin-top: 12px;">
+                        <strong><i class="fas fa-hand-holding-usd"></i> Monto solicitado:</strong> <span id="montoFinalMostrado">$10,000.00</span> MXN<br>
+                        <strong><i class="fas fa-percent"></i> Tasa fija:</strong> <span id="tasaMostrada">23.00%</span> anual<br>
+                        <strong><i class="fas fa-calendar-week"></i> Plazo:</strong> <span id="plazoMostrado">24</span> meses
+                    </div>
+                    <a href="#" id="verDetalleLink" class="detail-link"><i class="fas fa-table-list"></i> Ocultar detalle de pagos ▲</a>
+                </div>
+                <div id="tablaAmortizacionWrapper" style="display: block;">
+                    <div class="tabla-container" id="tablaScroll">
+                        <table id="tablaPagos">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-calendar-day"></i> Mes</th>
+                                    <th><i class="fas fa-chart-pie"></i> Saldo capital</th>
+                                    <th><i class="fas fa-hand-holding-usd"></i> Pago capital</th>
+                                    <th><i class="fas fa-percent"></i> Interés</th>
+                                    <th><i class="fas fa-receipt"></i> IVA Interés</th>
+                                    <th><i class="fas fa-file-invoice"></i> Pago total sin IVA</th>
+                                    <th><i class="fas fa-money-bill-wave"></i> Pago mensual total</th>
+                                    <th><i class="fas fa-dollar-sign"></i> Prepago*</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyPagos">
+                                <tr><td colspan="8"><i class="fas fa-spinner fa-pulse"></i> Cargando simulación...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer estilo Banamex oficial -->
+    <div class="banamex-footer">
+        <div class="footer-brand">
+            <h3><i class="fas fa-landmark"></i> El Banco Nacional de México<sup>®</sup></h3>
+        </div>
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4><i class="fas fa-life-ring"></i> Ayuda</h4>
+                <ul>
+                    <li><a href="#">Adultos Mayores</a></li>
+                    <li><a href="#">Ayuda Urgente</a></li>
+                    <li><a href="#">Centro de Ayuda</a></li>
+                    <li><a href="#">Localizador de Sucursales</a></li>
+                    <li><a href="#">Teléfonos</a></li>
+                    <li><a href="#">Tips de Seguridad</a></li>
+                    <li><a href="#">Ex empleados</a></li>
+                    <li><a href="#">Personas Desaparecidas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-users"></i> Nosotros</h4>
+                <ul>
+                    <li><a href="#">Bolsa de Trabajo</a></li>
+                    <li><a href="#">Compromiso Social</a></li>
+                    <li><a href="#">Comunicación Externa</a></li>
+                    <li><a href="#">Información Financiera</a></li>
+                    <li><a href="#">Quiénes Somos</a></li>
+                    <li><a href="#">Educación Financiera</a></li>
+                    <li><a href="#">Nuestras APIS</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4><i class="fas fa-gavel"></i> Legales</h4>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Ley de Transparencia</a></li>
+                    <li><a href="#">Banxico</a></li>
+                    <li><a href="#">Constancias Fiscales</a></li>
+                    <li><a href="#">IPAB</a></li>
+                    <li><a href="#">Unidad Especializada Banamex/CONDUSEF</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p><i class="far fa-copyright"></i> Copyright 2026®</p>
+            <p>Los productos y ofertas de Banamex están dirigidos sólo a residentes de México.</p>
+            <p>Consulta los costos y comisiones de nuestros productos.</p>
+        </div>
+    </div>
+</div>
+
+<!-- VISTA DE IMPRESIÓN/PDF (oculta en pantalla, visible al imprimir) -->
+<div class="print-view" id="printView">
+    <div class="print-container">
+        <div class="print-header">
+            <h1>Crédito Personal Banamex</h1>
+            <p>¡Un crédito a tu medida!</p>
+            <div class="print-date">Fecha de elaboración: <span id="fechaElaboracion"></span></div>
+        </div>
+
+        <div class="print-cards">
+            <div class="print-card">
+                <i class="fas fa-money-bill-wave"></i>
+                <div class="print-card-label">Monto solicitado</div>
+                <div class="print-card-value" id="printMonto">$10,000.00</div>
+            </div>
+            <div class="print-card">
+                <i class="fas fa-percent"></i>
+                <div class="print-card-label">Tasa de interés anual variable(1)</div>
+                <div class="print-card-value" id="printTasa">23.00%</div>
+            </div>
+            <div class="print-card">
+                <i class="fas fa-calculator"></i>
+                <div class="print-card-label">Pago mensual aproximado con IVA</div>
+                <div class="print-card-value" id="printPagoMensual">24 pagos de $554.40</div>
+            </div>
+            <div class="print-card">
+                <i class="fas fa-wallet"></i>
+                <div class="print-card-label">SIN comisión por apertura</div>
+                <div class="print-card-value">Beneficio de liberación de adeudo por fallecimiento<br><small>Sin costo(2)</small></div>
+            </div>
+        </div>
+
+        <div class="print-cat">
+            <span>CAT</span>
+            <strong id="printCat">25.6% sin IVA</strong>
+        </div>
+
+        <h3 class="print-table-title">Tabla de pagos</h3>
+        <table class="print-table" id="printTabla">
+            <thead>
+                <tr>
+                    <th>Mes</th><th>Saldo de capital</th><th>Pago de capital</th><th>Pago de Intereses</th>
+                    <th>Pago de IVA Intereses*</th><th>Pago total sin IVA</th><th>Pago mensual total*</th><th>Prepago*</th>
+                </tr>
+            </thead>
+            <tbody id="printTbody"></tbody>
+        </table>
+
+        <div class="print-legal">
+            <p>Tramita tu Crédito a través de BancaNet, App Banamex o sucursales.</p>
+            <p>Esta información es únicamente para efectos ilustrativos por lo que no implica ninguna obligación ni compromiso por parte de Banco Nacional de México S.A. integrante del Grupo Financiero Banamex.</p>
+            <p>Comunícate desde la Ciudad de México y desde cualquier lugar de la República Mexicana al 55 1226 2639.</p>
+            <p>El monto otorgado puede variar dependiendo de la capacidad crediticia del cliente. Crédito sujeto a autorización.</p>
+            <p>Tasa máxima aplicable al producto del 50.00% anual más IVA. Se asigna de acuerdo al perfil crediticio del cliente.</p>
+            <p>Esta es una oferta del producto dirigida sólo para residentes en México. Los productos y servicios Banamex son ofrecidos por Banco Nacional de México, S.A. integrante del Grupo Financiero Banamex.</p>
+            <p>Incumplir tus obligaciones te puede generar comisiones e intereses moratorios. Realizar sólo el pago mínimo aumenta el tiempo de pago y el costo de la deuda. Contratar créditos que excedan tu capacidad de pago afecta tu historial crediticio.</p>
+            <p>La información contenida en la presente tabla de amortización solo debe ser considerada en el supuesto de que el cliente se encuentra al corriente en sus pagos, no realiza pagos anticipados del crédito y el importe correspondiente al cobro del IVA no se modifica.</p>
+            <p>Contrato de Adhesión (RECA), número de registro en sus tres primeras series: 0300 140 000731.</p>
+            <p>(1) La tasa de interés se asigna de acuerdo al perfil crediticio del cliente.</p>
+            <p>(2) Siempre que se encuentre al corriente en sus pagos.</p>
+            <p>*Importe estimado del IVA, pago mensual total y prepago, por lo que pueden existir variaciones en el monto del pago.</p>
+            <p>La información en este simulador está sujeta a cambio sin previo aviso.</p>
+        </div>
+    </div>
+</div>
+
+<script src="js/simulator.js"></script>
+</body>
+</html>
